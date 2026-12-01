@@ -2145,11 +2145,14 @@ function mostraBenvenuto(rilettura) {
     <button type="button" class="btn" data-bv>${rilettura ? 'Torna al calendario' : 'Apri il calendario'}</button>
   </div>`;
   el.hidden = false;
+  abbassaMusica(true);
   document.body.classList.add('bloccato');
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('visibile')));
   const b = $('[data-bv]', el);
   setTimeout(() => b.focus({ preventScroll: true }), 80);
   b.addEventListener('click', () => {
+    abbassaMusica(false);
+    avviaMusica();
     if (!rilettura && !anteprima) { statoReale.benvenuto = true; Archivio.scrivi('stato', statoReale); }
     el.classList.remove('visibile');
     if ($('#editor').hidden && modale.hidden) document.body.classList.remove('bloccato');
@@ -2654,7 +2657,7 @@ musica.loop = true;
 musica.preload = 'none';
 musica.volume = 0;
 let musicaOn = preferenze.leggi('musica') !== 'no';
-let volumeVoluto = 0.32, timerVolume = 0;
+let volumeVoluto = 0.16, timerVolume = 0;
 function sfuma(verso, ms = 900) {
   clearInterval(timerVolume);
   const da = musica.volume, passi = Math.max(1, Math.round(ms / 50));
@@ -2673,7 +2676,7 @@ function avviaMusica() {
   aggiornaTastoMusica();
 }
 function abbassaMusica(si) {
-  volumeVoluto = si ? 0.03 : 0.32;
+  volumeVoluto = si ? 0.02 : 0.16;
   if (musicaOn && !musica.paused) sfuma(volumeVoluto, 600);
 }
 function aggiornaTastoMusica() {
@@ -2697,7 +2700,7 @@ function creaTastoMusica() {
   });
   document.body.appendChild(b);
   aggiornaTastoMusica();
-  const primo = () => { avviaMusica(); document.removeEventListener('pointerdown', primo, true); document.removeEventListener('keydown', primo, true); };
+  const primo = () => { if (!$('#benvenuto').hidden) return; avviaMusica(); document.removeEventListener('pointerdown', primo, true); document.removeEventListener('keydown', primo, true); };
   document.addEventListener('pointerdown', primo, true);
   document.addEventListener('keydown', primo, true);
 }
