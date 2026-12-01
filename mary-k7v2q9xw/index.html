@@ -1562,7 +1562,8 @@ function htmlBiglietto(g) {
     const rot = ruote[k % ruote.length];
     if (eVideo(x.src)) {
       const po = /^data:/.test(x.src) ? '' : esc(posterDi(x.src));
-      return `<figure class="polaroid video" style="--r:${rot}deg"><video data-v="${k}" controls playsinline preload="none" ${po ? `poster="${po}"` : ''}></video>${cap}</figure>`;
+      const muto = /-muto\.mp4$/.test(x.src) ? 'muted data-muto="1"' : '';
+      return `<figure class="polaroid video" style="--r:${rot}deg"><video data-v="${k}" controls playsinline preload="none" ${muto} ${po ? `poster="${po}"` : ''}></video>${cap}</figure>`;
     }
     kFoto++;
     return `<figure class="polaroid" style="--r:${rot}deg"><img src="${esc(percorso(x.src))}" alt="${esc(x.didascalia || '')}" loading="lazy" data-foto-i="${kFoto}">${cap}</figure>`;
@@ -1621,7 +1622,7 @@ function apriModale(n) {
   document.body.classList.add('bloccato');
   attivaModale(g);
   $$('video[data-v]', modaleScroll).forEach((v) => {
-    v.addEventListener('play', () => { if (!v.src) return; abbassaMusica(true); $$('video', modaleScroll).forEach((a) => { if (a !== v) a.pause(); }); });
+    v.addEventListener('play', () => { if (!v.src) return; if (!v.dataset.muto) abbassaMusica(true); $$('video', modaleScroll).forEach((a) => { if (a !== v) a.pause(); }); });
     v.addEventListener('pause', () => abbassaMusica(false));
     v.addEventListener('ended', () => abbassaMusica(false));
     const carica = () => { if (!v.getAttribute('src')) { const x = mediaDi(g)[+v.dataset.v]; if (x) urlVideo(x.src).then((u) => { v.src = u; v.play().catch(() => {}); }); } };
@@ -2769,7 +2770,7 @@ musica.loop = false;
 musica.preload = 'none';
 musica.volume = 0;
 let musicaOn = preferenze.leggi('musica') !== 'no';
-let volumeVoluto = 0.09, timerVolume = 0;
+let volumeVoluto = 0.055, timerVolume = 0;
 function sfuma(verso, ms = 900) {
   clearInterval(timerVolume);
   const da = musica.volume, passi = Math.max(1, Math.round(ms / 50));
@@ -2810,7 +2811,7 @@ function avviaMusica() {
   aggiornaTastoMusica();
 }
 function abbassaMusica(si) {
-  volumeVoluto = si ? 0.012 : 0.09;
+  volumeVoluto = si ? 0.008 : 0.055;
   if (musicaOn && !musica.paused) sfuma(volumeVoluto, 600);
 }
 function aggiornaTastoMusica() {
