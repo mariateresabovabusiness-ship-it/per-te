@@ -919,7 +919,7 @@ const TEMPLATE = '<!doctype html>\n' + document.documentElement.outerHTML;
 
 const MODALITA = window.MODALITA === 'dono' ? 'dono' : 'editor';
 const EDITOR = MODALITA === 'editor';
-const PREFISSO = 'avvento-serena-' + MODALITA;
+const PREFISSO = 'avvento-serena-' + MODALITA + (window.VARIANTE ? '-' + window.VARIANTE : '');
 const RIDUCI = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -2922,9 +2922,9 @@ async function avvia() {
     anteprima = v !== 'lei';
     dataSimulata = leggiData(p.get('data') || sessione.leggi('data'));
   } else {
-    anteprima = sessione.leggi('anteprima') === '1';
+    anteprima = !!window.TUTTO_APERTO || sessione.leggi('anteprima') === '1';
   }
-  $('#banner-anteprima').hidden = !(anteprima && !EDITOR);
+  $('#banner-anteprima').hidden = !(anteprima && !EDITOR && !window.TUTTO_APERTO);
   aggiornaDock();
   renderTestata();
   if (imp().sfondo) document.body.style.setProperty('--sfondo-pagina', `url("${percorso(imp().sfondo)}")`);
