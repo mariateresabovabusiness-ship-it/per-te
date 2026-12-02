@@ -1337,6 +1337,82 @@ ul.rg-lista li::before{ content:"✦"; position:absolute; left:0; top:1px; color
 .bvb-sigillo{ top:50%; width:56px; height:56px; margin:-28px 0 0 -28px; font-size:2rem; }
 .bvb-fronte{ padding-bottom:6%; }
 .bvb-per{ font-size:2.1rem; }
+
+/* ===== la busta di ogni casella ===== */
+.modale-box[data-tema="abete"]{ --b1:#1F4A33; --b2:#123222; --bt:#F3DFA6; }
+.modale-box[data-tema="champagne"]{ --b1:#F4E6C6; --b2:#E2CB98; --bt:#6B4A18; }
+.modale-box[data-tema="notte"]{ --b1:#1D2A5A; --b2:#121B3E; --bt:#E6DCFF; }
+.modale-box[data-tema="ramato"]{ --b1:#9A5A3C; --b2:#6E3A24; --bt:#FFE3CF; }
+.modale-box[data-tema="stellato"]{ --b1:#13305A; --b2:#0A1D3A; --bt:#FFE3A3; }
+.modale-box[data-tema="cristallo"]{ --b1:#D8EBF8; --b2:#A9CBE6; --bt:#1F4E7A; }
+.modale-box[data-tema="maiolica"]{ --b1:#F7F3EA; --b2:#1B3F8B; --bt:#1B3F8B; }
+.modale-box[data-tema="nero-oro"]{ --b1:#1C1914; --b2:#0A0907; --bt:#E2C27A; }
+.modale-box[data-tema="candela"]{ --b1:#5A2E48; --b2:#3A1A2E; --bt:#F5C78E; }
+.modale-box[data-tema="neve"]{ --b1:#F4F7FA; --b2:#C9D8E8; --bt:#24405F; }
+.modale-box[data-tema="tartan"]{ --b1:#9E1F2C; --b2:#6E1420; --bt:#F4D79A; }
+.modale-box[data-tema="caramello"]{ --b1:#E8C9A0; --b2:#C99A68; --bt:#5A3414; }
+.modale-box[data-tema="kraft"]{ --b1:#C9A97A; --b2:#A8865A; --bt:#3A2410; }
+.modale-box[data-tema="bastoncino"]{ --b1:#B3122E; --b2:#7E0C1F; --bt:#FFFFFF; }
+.modale-box[data-tema="lana"]{ --b1:#5E7A66; --b2:#3E5246; --bt:#F2E8CF; }
+.modale-box[data-tema="guscio"]{ --b1:#F6E9EE; --b2:#DDBFCB; --bt:#7A3B54; }
+.modale-box[data-tema="rubino"]{ --b1:#A51C2C; --b2:#6E0F1A; --bt:#FFD9A8; }
+.modale-box[data-tema="festa"]{ --b1:#6E1A30; --b2:#45101E; --bt:#F3DDA0; }
+.modale-box[data-tema="inchiostro"]{ --b1:#1A1A1C; --b2:#060607; --bt:#D9B36A; }
+.modale-box[data-tema="rosa"]{ --b1:#F4B3C4; --b2:#D97F98; --bt:#5A1630; }
+.modale-box[data-tema="lanterne"]{ --b1:#4A3416; --b2:#2A1D0C; --bt:#FFD49A; }
+.modale-box[data-tema="luna"]{ --b1:#22324A; --b2:#141F31; --bt:#E6E1CF; }
+.modale-box[data-tema="marmo"]{ --b1:#F6F1EC; --b2:#DDD2C8; --bt:#6B3A4A; }
+.modale-box[data-tema="vigilia"]{ --b1:#A51C2C; --b2:#6E0F1A; --bt:#F6D998; }
+.modale-box[data-tema="oro"]{ --b1:#D9B45A; --b2:#A8822E; --bt:#3A2408; }
+
+.busta-intro{ background:var(--t-decor, none), var(--t-fondo, #0E1D15); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; perspective:1100px; }
+.bi-alone{ position:absolute; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(255,220,140,.32), transparent 62%); animation:rg-respira 2.6s ease-in-out infinite; pointer-events:none; }
+.busta-intro .bi-busta{ width:min(84vw, 340px); aspect-ratio:3 / 2; animation:bi-vola .8s cubic-bezier(.2,.9,.3,1.15) both; filter:drop-shadow(0 34px 42px rgba(0,0,0,.6)); }
+@keyframes bi-vola{ 0%{ opacity:0; transform:translateY(220px) rotate(-14deg) scale(.6); } 70%{ opacity:1; transform:translateY(-10px) rotate(2deg) scale(1.03); } 100%{ transform:none; } }
+.busta-intro .bi-retro{ background:linear-gradient(170deg, var(--b2, #6E1420), color-mix(in srgb, var(--b2, #6E1420) 70%, #000)); border-radius:10px; }
+.busta-intro .bi-fronte{ background:linear-gradient(170deg, var(--b1, #9E1F2C), color-mix(in srgb, var(--b1, #9E1F2C) 80%, #000)); clip-path:polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%); border-radius:10px; display:block; padding:0; box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--bt, #E8C77A) 55%, transparent); }
+.modale-box[data-tema="bastoncino"] .bi-fronte{ background:repeating-linear-gradient(-45deg, #B3122E 0 16px, #FFFFFF 16px 32px); }
+.modale-box[data-tema="maiolica"] .bi-fronte{ background:radial-gradient(circle, transparent 7px, rgba(27,63,139,.25) 8px, rgba(27,63,139,.25) 9px, transparent 10px) 0 0 / 28px 28px, #F7F3EA; }
+.modale-box[data-tema="marmo"] .bi-fronte{ background:linear-gradient(115deg, transparent 38%, rgba(185,160,150,.3) 42%, transparent 47%), linear-gradient(60deg, transparent 55%, rgba(185,160,150,.2) 58%, transparent 62%), #F6F1EC; }
+.busta-intro .bi-lembo{ height:52%; background:linear-gradient(180deg, color-mix(in srgb, var(--b1, #9E1F2C) 88%, #fff), var(--b1, #9E1F2C)); border-radius:10px 10px 0 0; box-shadow:inset 0 2px 0 rgba(255,255,255,.15); transition:transform .7s cubic-bezier(.4,.2,.2,1) .85s, z-index 0s 1.2s; }
+.bi-indirizzo{ position:absolute; left:0; right:0; bottom:9%; text-align:center; color:var(--bt, #F3DFA6); }
+.bi-indirizzo small{ display:block; font:600 10px/1.3 var(--sans); letter-spacing:.24em; text-transform:uppercase; opacity:.85; }
+.bi-indirizzo b{ display:block; font:400 2.3rem/1.05 'Great Vibes', cursive; }
+.bi-francobollo{ position:absolute; top:58%; right:6%; width:44px; height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:#FFFDF7; color:#9E1F2C; border:3px dotted #FFFDF7; outline:1px solid rgba(0,0,0,.15); outline-offset:-5px; transform:rotate(6deg); box-shadow:0 2px 4px rgba(0,0,0,.3); }
+.bi-francobollo .ico{ width:20px; height:20px; }
+.bi-francobollo small{ font:700 7px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; color:#5A1621; }
+.bi-timbro{ position:absolute; top:60%; right:20%; width:52px; height:52px; border-radius:50%; border:2px solid color-mix(in srgb, var(--bt, #F3DFA6) 70%, transparent); display:grid; place-items:center; transform:rotate(-14deg); opacity:.8; }
+.bi-timbro span{ font:700 6.5px/1.2 var(--sans); letter-spacing:.06em; color:var(--bt, #F3DFA6); text-align:center; width:40px; }
+.busta-intro .bi-sigillo{ top:52%; width:62px; height:62px; margin:-31px 0 0 -31px; background:radial-gradient(circle at 35% 30%, #D8505E, #8E1A26 68%, #5E0E18); box-shadow:0 5px 12px rgba(0,0,0,.5), inset 0 0 0 5px rgba(255,255,255,.12), inset 0 0 0 9px rgba(0,0,0,.08); transition:transform .4s cubic-bezier(.3,1.6,.5,1) .55s, opacity .3s ease .7s; animation:bvb-pulsa 1s ease-in-out .3s 1; }
+.modale-box[data-tema="tartan"] .bi-sigillo, .modale-box[data-tema="rubino"] .bi-sigillo, .modale-box[data-tema="vigilia"] .bi-sigillo, .modale-box[data-tema="bastoncino"] .bi-sigillo, .modale-box[data-tema="festa"] .bi-sigillo, .modale-box[data-tema="rosa"] .bi-sigillo{ background:radial-gradient(circle at 35% 30%, #FFF0B8, #E8C77A 45%, #9A7230 82%); }
+.modale-box[data-tema="tartan"] .bi-sigillo span, .modale-box[data-tema="rubino"] .bi-sigillo span, .modale-box[data-tema="vigilia"] .bi-sigillo span, .modale-box[data-tema="bastoncino"] .bi-sigillo span, .modale-box[data-tema="festa"] .bi-sigillo span, .modale-box[data-tema="rosa"] .bi-sigillo span{ color:#6E1420; }
+.busta-intro .bi-sigillo span{ font:900 1.45rem/1 'Playfair Display', Georgia, serif; color:#F7D9B5; }
+.busta-intro.via .bi-sigillo{ transform:scale(1.5) rotate(18deg); opacity:0; }
+.bi-scintille{ position:absolute; inset:50% auto auto 50%; }
+.bi-scintille i{ position:absolute; width:10px; height:10px; margin:-5px; background:#FFE9A8; clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity:0; }
+.busta-intro.via .bi-scintille i{ animation:bi-scoppio .8s ease-out .62s forwards; }
+@keyframes bi-scoppio{ 0%{ opacity:1; transform:rotate(var(--a)) translateY(0) scale(.4); } 100%{ opacity:0; transform:rotate(var(--a)) translateY(calc(-1 * var(--l))) scale(1.2); } }
+.busta-intro .bi-lettera{ display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:4px; padding-top:7%; transition:transform .85s cubic-bezier(.3,.7,.2,1) 1.25s; background:linear-gradient(170deg, #FFFEF9, #F4EAD5); }
+.busta-intro.via .bi-lettera{ transform:translateY(-62%); }
+.bi-n{ font:900 3.4rem/1 'Playfair Display', Georgia, serif; background:linear-gradient(170deg, #E8C77A, #9A7230); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.bi-tit{ max-width:88%; font:400 1.5rem/1.05 'Great Vibes', cursive; color:#5A1621; text-align:center; }
+.busta-intro.via .bi-busta{ animation:bi-vola .8s cubic-bezier(.2,.9,.3,1.15) both, bi-zoom .6s cubic-bezier(.5,0,.6,1) 2.25s forwards; }
+@keyframes bi-zoom{ to{ transform:scale(1.9) translateY(-14%); opacity:0; } }
+.bi-salta{ position:relative; margin:0; font:italic 500 1.05rem/1 var(--serif); color:var(--t-accento, #F3DFA6); opacity:.8; animation:rg-respira 2.2s ease-in-out infinite; }
+.busta-intro.esce{ transition:opacity .45s ease; }
+
+.busta-intro .bi-lettera{ overflow:hidden; }
+.busta-intro .bi-lettera .bi-tit{ font:400 1.45rem/1.05 'Great Vibes', cursive; background:none; -webkit-text-fill-color:#5A1621; color:#5A1621; }
+.busta-intro .bi-lettera .bi-n{ font-size:3rem; }
+.busta-intro .bi-lembo{ height:46%; }
+.busta-intro .bi-fronte{ clip-path:polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%); }
+.busta-intro .bi-sigillo{ top:44%; width:56px; height:56px; margin:-28px 0 0 -28px; }
+.bi-indirizzo{ bottom:7%; }
+.bi-indirizzo b{ font-size:2rem; }
+.bi-francobollo{ top:auto; bottom:8%; right:5%; width:38px; height:46px; }
+.bi-francobollo .ico{ width:17px; height:17px; }
+.bi-timbro{ top:auto; bottom:9%; right:auto; left:5%; width:44px; height:44px; }
+.bi-timbro span{ width:34px; font-size:6px; }
 </style>
 </head>
 <body>
@@ -2173,12 +2249,24 @@ function introBusta(n) {
   const vecchia = $('.busta-intro', box); if (vecchia) vecchia.remove();
   const el = document.createElement('div');
   el.className = 'busta-intro';
-  el.innerHTML = `<div class="bi-busta"><div class="bi-retro"></div><div class="bi-lettera"><span>${n}</span></div><div class="bi-fronte"><p><small>per</small> ${esc(imp().nome || '')}</p></div><div class="bi-lembo"></div><div class="bi-sigillo"><span>${n}</span></div></div>`;
+  const g = giorno(n), d = dataGiorno(n);
+  const scint = Array.from({ length: 12 }, (_, k) => `<i style="--a:${k * 30}deg;--l:${70 + (k % 3) * 22}px"></i>`).join('');
+  el.innerHTML = `<div class="bi-alone"></div><div class="bi-busta">
+    <div class="bi-retro"></div>
+    <div class="bi-lettera"><span class="bi-n">${n}</span><span class="bi-tit">${esc(conNome(g.titolo || ''))}</span></div>
+    <div class="bi-fronte">
+      <div class="bi-francobollo">${icona(g.icona || 'stella')}<small>${n} dic</small></div>
+      <div class="bi-timbro"><span>${d.getDate()} · XII · 2026</span></div>
+      <div class="bi-indirizzo"><small>${esc(SETTIMANA[d.getDay()])} ${n} dicembre</small><b>per ${esc(imp().nome || '')}</b></div>
+    </div>
+    <div class="bi-lembo"></div>
+    <div class="bi-sigillo"><span>${n}</span><b class="bi-scintille">${scint}</b></div>
+  </div><p class="bi-salta">Tocca per aprire subito</p>`;
   box.appendChild(el);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('via')));
   let finita = false;
   const fine = () => { if (finita) return; finita = true; el.classList.add('esce'); setTimeout(() => el.remove(), 550); };
-  const t = setTimeout(fine, 2300);
+  const t = setTimeout(fine, 2900);
   el.addEventListener('click', () => { clearTimeout(t); fine(); });
 }
 const disegnabile = (svg) => svg.replace(/<path /g, '<path pathLength="1" ');
