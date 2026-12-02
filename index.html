@@ -1244,6 +1244,99 @@ ul.rg-lista li::before{ content:"✦"; position:absolute; left:0; top:1px; color
 .rg-allarme.aperta .rg-teca{ transform:rotateX(110deg); }
 .rg-teca{ backface-visibility:hidden; -webkit-backface-visibility:hidden; }
 .rg-allarme.aperta .rg-teca{ transform:rotateX(100deg); opacity:0; transition:transform .6s cubic-bezier(.3,.7,.2,1), opacity .3s ease .3s; }
+
+/* ===== premessa: la scena ===== */
+.benvenuto{ background:radial-gradient(80% 55% at 50% 40%, rgba(30,60,42,.45), rgba(2,6,4,.82)); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); overflow:hidden; }
+.bv-neve{ opacity:.85; background-size:170px 190px; }
+.bv-busta{ position:relative; z-index:2; width:min(80vw, 330px); aspect-ratio:3 / 2; border:0; padding:0; background:none; cursor:pointer; perspective:900px; animation:bvb-entra .9s cubic-bezier(.2,.8,.2,1) both, bvb-galleggia 3.4s ease-in-out .9s infinite; filter:drop-shadow(0 34px 40px rgba(0,0,0,.6)); }
+@keyframes bvb-entra{ from{ opacity:0; transform:translateY(40px) scale(.8) rotate(-6deg); } to{ opacity:1; transform:none; } }
+@keyframes bvb-galleggia{ 0%,100%{ transform:translateY(0) rotate(-1deg); } 50%{ transform:translateY(-10px) rotate(1deg); } }
+.bvb-retro, .bvb-fronte, .bvb-lembo, .bvb-foglio{ position:absolute; border-radius:8px; }
+.bvb-retro{ inset:0; background:linear-gradient(170deg, #7A1420, #4E0C14); }
+.bvb-foglio{ left:6%; right:6%; top:6%; height:88%; background:linear-gradient(170deg, #FFFDF7, #F3E8D2); transition:transform .9s cubic-bezier(.3,.7,.2,1) .6s; }
+.bvb-fronte{ inset:0; z-index:2; background:linear-gradient(170deg, #9E1F2C, #6E1420); clip-path:polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); display:flex; align-items:flex-end; justify-content:center; padding-bottom:9%; box-shadow:inset 0 0 0 2px rgba(232,199,122,.6); }
+.bvb-per{ font:400 2.4rem/1 'Great Vibes', cursive; background:linear-gradient(170deg, #FFF6DA, #E8C77A 50%, #B8893A); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.bvb-per small{ font:600 10px/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; -webkit-text-fill-color:#E8C77A; margin-right:6px; }
+.bvb-lembo{ left:0; right:0; top:0; height:60%; z-index:3; border-radius:8px 8px 0 0; background:linear-gradient(180deg, #B02535, #7E1622); clip-path:polygon(0 0, 100% 0, 50% 100%); transform-origin:50% 0; transition:transform .7s cubic-bezier(.4,.2,.2,1) .3s, z-index 0s .65s; }
+.bvb-sigillo{ position:absolute; z-index:4; left:50%; top:60%; width:66px; height:66px; margin:-33px 0 0 -33px; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFF0B8, #E8C77A 45%, #9A7230 80%); box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 0 0 5px rgba(255,255,255,.18); font:400 2.3rem/1 'Great Vibes', cursive; color:#6E1420; transition:transform .35s ease, opacity .35s ease; animation:bvb-pulsa 1.8s ease-in-out infinite; }
+@keyframes bvb-pulsa{ 0%,100%{ box-shadow:0 6px 14px rgba(0,0,0,.45), 0 0 0 0 rgba(232,199,122,.6); } 50%{ box-shadow:0 6px 14px rgba(0,0,0,.45), 0 0 0 14px rgba(232,199,122,0); } }
+.bvb-luce{ position:absolute; inset:-30%; z-index:-1; border-radius:50%; background:radial-gradient(circle, rgba(255,220,140,.35), transparent 65%); animation:rg-respira 3s ease-in-out infinite; }
+.bv-busta.apre{ animation:none; }
+.bv-busta.apre .bvb-sigillo{ transform:scale(1.4) rotate(20deg); opacity:0; animation:none; }
+.bv-busta.apre .bvb-lembo{ transform:rotateX(180deg); z-index:0; }
+.bv-busta.apre .bvb-foglio{ transform:translateY(-62%); }
+.bv-busta.via{ opacity:0; transform:scale(1.15); transition:opacity .5s ease, transform .6s ease; }
+.bv-tocca{ position:absolute; z-index:2; bottom:calc(16% + env(safe-area-inset-bottom)); left:0; right:0; text-align:center; margin:0; font:italic 500 1.2rem/1 var(--serif); color:#F3DFA6; animation:rg-respira 2.2s ease-in-out infinite; }
+.bv-scheda.lettera{ position:relative; z-index:3; max-width:540px; padding:74px 30px 36px; opacity:0; transform:translateY(60px) scale(.9); transition:opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+  background:radial-gradient(130% 70% at 50% 0%, #FFFEF8 0%, #FAF2E2 50%, #F0E2C4 100%); box-shadow:0 60px 120px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(184,147,74,.5), inset 0 0 90px rgba(184,147,74,.22); border-radius:10px; }
+.bv-scheda.lettera.entra, .bv-scheda.lettera.subito{ opacity:1; transform:none; }
+.bv-scheda.lettera.subito{ transition:none; }
+.bv-ramo{ position:absolute; top:-6px; width:150px; pointer-events:none; filter:drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+.bv-ramo.sx{ left:-8px; }
+.bv-ramo.dx{ right:-8px; transform:scaleX(-1); }
+.bv-scheda.lettera .bv-sigillo, .bv-scheda.lettera .bv-angolo{ display:none; }
+.bv-scheda.lettera .bv-occhiello{ margin:6px 0 2px; }
+.bv-scheda.lettera h2{ font-size:clamp(3.4rem, 15vw, 4.6rem); background:linear-gradient(100deg, #6E1420 0%, #B02535 30%, #D4A04A 50%, #B02535 70%, #6E1420 100%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:luccica 7s ease-in-out infinite; padding:.18em .1em .05em; }
+.bv-testo p, .bv-firma, .bv-apri{ opacity:0; transform:translateY(14px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.bv-testo p.visto, .bv-firma.visto, .bv-apri.visto{ opacity:1; transform:none; }
+.bv-scheda.lettera.subito .bv-testo p, .bv-scheda.lettera.subito .bv-firma, .bv-scheda.lettera.subito .bv-apri{ opacity:1; transform:none; }
+.bv-firma span{ display:inline-block; clip-path:inset(0 100% 0 0); transition:clip-path 1.6s ease .3s; }
+.bv-firma.visto span, .subito .bv-firma span{ clip-path:inset(0 0 0 0); }
+.bv-scheda.lettera .bv-apri{ background:linear-gradient(170deg, #FFF3D0, #E2BC6A); color:#2B1A08; box-shadow:0 0 0 0 rgba(232,199,122,.6); animation:bvb-pulsa 2s ease-in-out infinite; }
+
+/* ===== una carta diversa per ogni lettera ===== */
+.foglio{ position:relative; max-width:36rem; margin:0 auto 8px; padding:30px 22px 14px; border-radius:4px; transform:rotate(var(--rot, 0deg)); box-shadow:0 26px 44px -26px rgba(0,0,0,.85); --ink:#2E2117; --ink2:#9E1F2C; }
+.foglio.dopo{ margin-top:22px; }
+.modale-box[data-tema] .foglio p, .foglio p{ color:var(--ink); }
+.modale-box[data-tema] .foglio .capolettera::first-letter{ color:var(--ink2); }
+.foglio.f-quaderno{ --ink:#1E3A6E; --ink2:#C8102E; padding-left:54px; background:linear-gradient(90deg, transparent 40px, #E8818A 40px, #E8818A 42px, transparent 42px), repeating-linear-gradient(#FFFEF6 0 33px, #BFD4EA 33px 34px); background-position:0 0, 0 14px; }
+.foglio.f-quaderno p{ font-family:Caveat, cursive !important; font-weight:600 !important; font-size:1.6rem !important; line-height:34px !important; margin:0 0 34px !important; }
+.foglio.f-quaderno::before{ content:""; position:absolute; top:-12px; left:50%; width:110px; height:28px; margin-left:-55px; background:rgba(255,236,150,.75); transform:rotate(-3deg); box-shadow:0 2px 4px rgba(0,0,0,.15); }
+.foglio.f-coriandoli{ background:radial-gradient(5px 5px at 8% 6%, #FF6B8A 98%, transparent), radial-gradient(4px 4px at 92% 4%, #4DB8FF 98%, transparent), radial-gradient(5px 5px at 96% 40%, #FFD36B 98%, transparent), radial-gradient(4px 4px at 4% 55%, #4DDB8C 98%, transparent), radial-gradient(5px 5px at 10% 96%, #B98CFF 98%, transparent), radial-gradient(4px 4px at 90% 94%, #FF6B8A 98%, transparent), radial-gradient(3px 3px at 50% 2%, #FFD36B 98%, transparent), linear-gradient(#FFFDF8, #FBF3E6); box-shadow:0 26px 44px -26px rgba(0,0,0,.85), inset 0 0 0 8px #FFFDF8, inset 0 0 0 9px rgba(201,160,79,.5); }
+.foglio.f-scrapbook{ background:#FFFFFF; }
+.foglio.f-scrapbook::before, .foglio.f-scrapbook::after{ content:""; position:absolute; width:96px; height:26px; background:repeating-linear-gradient(90deg, rgba(200,16,46,.75) 0 10px, rgba(255,255,255,.75) 10px 20px); box-shadow:0 2px 4px rgba(0,0,0,.15); }
+.foglio.f-scrapbook::before{ top:-10px; left:-14px; transform:rotate(-28deg); }
+.foglio.f-scrapbook::after{ bottom:-8px; right:-14px; transform:rotate(-24deg); background:repeating-linear-gradient(90deg, rgba(31,94,58,.75) 0 10px, rgba(255,255,255,.75) 10px 20px); }
+.foglio.f-cipria{ --ink:#4A2A32; --ink2:#B76E79; background:linear-gradient(#FDF3F4, #F8E6E8); box-shadow:0 26px 44px -26px rgba(0,0,0,.85), inset 0 0 0 7px #FDF3F4, inset 0 0 0 8.5px #D9A3AB, inset 0 0 0 11px #FDF3F4, inset 0 0 0 12px rgba(217,163,171,.6); }
+.foglio.f-stellata{ --ink:#F1E8D2; --ink2:#F3D99A; background:radial-gradient(1.4px 1.4px at 10% 20%, #FFE9A8 98%, transparent), radial-gradient(1px 1px at 30% 70%, #fff 98%, transparent), radial-gradient(1.6px 1.6px at 70% 12%, #FFE9A8 98%, transparent), radial-gradient(1px 1px at 88% 60%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 52% 92%, #FFE9A8 98%, transparent), radial-gradient(120% 80% at 50% 0%, #1B3266, #0A1530); box-shadow:0 26px 44px -26px rgba(0,0,0,.95), inset 0 0 0 1px rgba(243,217,154,.5); }
+.foglio.f-cristallo{ --ink:#F4FAFF; --ink2:#BFE3FF; background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.45); box-shadow:0 26px 44px -26px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.6); }
+.foglio.f-maiolica{ --ink:#1F2A44; --ink2:#1B3F8B; border:16px solid transparent; background:linear-gradient(#FFFDF7, #FFFDF7) padding-box, radial-gradient(circle at 50% 50%, #F2B233 18%, transparent 20%) 0 0 / 16px 16px border-box, repeating-conic-gradient(#1B3F8B 0 25%, #FFFFFF 0 50%) 0 0 / 16px 16px border-box; }
+.foglio.f-intestata{ --ink:#222; --ink2:#B8893A; background:#FFFFFF; padding-top:58px; }
+.foglio.f-intestata::before{ content:"MBBET · Ufficio Ringraziamenti"; position:absolute; top:18px; left:22px; right:22px; padding-bottom:8px; border-bottom:2px solid #B8893A; font:700 10px/1.2 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:#B8893A; }
+.foglio.f-lume{ --ink:#3A2614; --ink2:#9E1F2C; background:radial-gradient(90% 60% at 50% 0%, #FFF6E2, #F2E0BA 55%, #D8BC88 100%); box-shadow:0 26px 44px -26px rgba(0,0,0,.9), 0 -20px 60px -20px rgba(255,190,110,.45); }
+.foglio.f-postaaerea{ --ink:#1F2A44; --ink2:#C8102E; border:12px solid transparent; background:linear-gradient(#FFFDF7, #FFFDF7) padding-box, repeating-linear-gradient(-45deg, #C8102E 0 14px, #FFFDF7 14px 28px, #1B3F8B 28px 42px, #FFFDF7 42px 56px) border-box; padding-top:44px; }
+.foglio.f-postaaerea::after{ content:"Posta aerea · Par avion"; position:absolute; top:12px; right:14px; padding:4px 8px; border:1.5px solid #1B3F8B; font:700 9px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:#1B3F8B; transform:rotate(3deg); }
+.foglio.f-quadretti{ --ink:#22303C; --ink2:#C8102E; background-color:#FCFCFA; background-image:linear-gradient(#DCE6F0 1px, transparent 1px), linear-gradient(90deg, #DCE6F0 1px, transparent 1px); background-size:22px 22px; }
+.foglio.f-kraft{ --ink:#3A2410; --ink2:#7A1420; background:repeating-linear-gradient(8deg, rgba(110,80,40,.07) 0 2px, transparent 2px 7px), linear-gradient(#D7B98A, #C6A576); padding-top:44px; }
+.foglio.f-kraft::before{ content:""; position:absolute; top:16px; left:-6px; right:-6px; height:0; border-top:2px dashed #8A6A3A; }
+.foglio.f-kraft::after{ content:""; position:absolute; top:8px; left:50%; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#F3E7D0; box-shadow:inset 0 0 0 2px #8A6A3A; }
+.foglio.f-mappa{ --ink:#4A2E14; --ink2:#9E1F2C; background:radial-gradient(ellipse at center, #F5E6C4 50%, #E2C08A 78%, #A8763E 100%); border-radius:12px 4px 14px 6px; }
+.foglio.f-mappa::after{ content:"✕"; position:absolute; right:16px; bottom:8px; font:700 2.2rem/1 var(--sans); color:rgba(158,31,44,.75); }
+.foglio.f-postit{ background:none; box-shadow:none; padding:0; transform:none; }
+.foglio.f-postit p{ padding:16px 16px 14px; margin:0 0 18px !important; font-family:Caveat, cursive !important; font-weight:600 !important; font-size:1.5rem !important; line-height:1.3 !important; color:#2B2B2B !important; background:#FFF3A0; box-shadow:0 12px 18px -12px rgba(0,0,0,.6); transform:rotate(-1.2deg); }
+.foglio.f-postit p:nth-child(2){ background:#C8F1D2; transform:rotate(1.4deg); } .foglio.f-postit p:nth-child(3){ background:#FFD1DC; transform:rotate(-.8deg); } .foglio.f-postit p:nth-child(4){ background:#CFE6FF; transform:rotate(1deg); } .foglio.f-postit p:nth-child(5){ background:#FFE0B8; transform:rotate(-1.6deg); }
+.foglio.f-postit .capolettera::first-letter{ float:none; font:inherit; color:inherit; padding:0; }
+.foglio.f-verbale{ --ink:#1E1E1E; --ink2:#1E1E1E; background:#FDFBF4; padding-top:60px; }
+.foglio.f-verbale p{ font-family:'Courier New', monospace !important; font-size:1.02rem !important; line-height:1.6 !important; }
+.foglio.f-verbale .capolettera::first-letter{ float:none; font:inherit; padding:0; }
+.foglio.f-verbale::before{ content:"VERBALE UFFICIALE N. 15 · OGGETTO: PIEDI"; position:absolute; top:20px; left:22px; right:22px; padding-bottom:8px; border-bottom:1px solid #1E1E1E; font:700 11px/1.2 'Courier New', monospace; letter-spacing:.08em; color:#1E1E1E; }
+.foglio.f-verbale::after{ content:"AGLI ATTI"; position:absolute; right:14px; bottom:18px; padding:6px 10px; border:3px solid rgba(200,16,46,.7); border-radius:6px; font:900 14px/1 var(--sans); letter-spacing:.2em; color:rgba(200,16,46,.75); transform:rotate(-12deg); }
+.foglio.f-pastello{ --ink:#3A3048; --ink2:#8A5AA8; background:linear-gradient(135deg, #F3EEFB, #EAF7F1 60%, #FDF1E6); box-shadow:0 26px 44px -26px rgba(0,0,0,.85), inset 0 0 0 6px rgba(255,255,255,.7); border-radius:18px; }
+.foglio.f-orochiaro{ --ink:#2E2117; --ink2:#B8893A; background:linear-gradient(135deg, #E8C77A 0 22px, transparent 22px) top left / 60px 60px no-repeat, linear-gradient(-135deg, #E8C77A 0 22px, transparent 22px) top right / 60px 60px no-repeat, linear-gradient(45deg, #E8C77A 0 22px, transparent 22px) bottom left / 60px 60px no-repeat, linear-gradient(-45deg, #E8C77A 0 22px, transparent 22px) bottom right / 60px 60px no-repeat, linear-gradient(#FFFDF7, #F6ECD6); }
+.foglio.f-regalo{ --ink:#2E2117; --ink2:#C8102E; border:16px solid transparent; background:linear-gradient(#FFFFFF, #FFFFFF) padding-box, radial-gradient(circle, #FFFFFF 3px, transparent 3.5px) 0 0 / 14px 14px border-box, linear-gradient(#C8102E, #C8102E) border-box; }
+.foglio.f-inchiostro{ --ink:#111; --ink2:#111; background:radial-gradient(6px 5px at 92% 8%, #111 98%, transparent), radial-gradient(3px 3px at 96% 14%, #111 98%, transparent), radial-gradient(2px 2px at 88% 4%, #111 98%, transparent), radial-gradient(4px 4px at 6% 94%, #111 98%, transparent), radial-gradient(2px 2px at 10% 90%, #111 98%, transparent), #F7F3EA; box-shadow:0 26px 44px -26px rgba(0,0,0,.85), inset 0 0 0 2px #111, inset 0 0 0 6px #F7F3EA, inset 0 0 0 7px #111; }
+.foglio.f-rosa{ --ink:#4A1328; --ink2:#C2185B; background:radial-gradient(circle, rgba(255,255,255,.8) 2.5px, transparent 3px) 0 0 / 22px 22px, linear-gradient(#FCE4EC, #F8D3DE); }
+.foglio.f-menu{ --ink:#2A1D12; --ink2:#7A1420; background:#FFFDF6; padding-top:58px; box-shadow:0 26px 44px -26px rgba(0,0,0,.85), inset 0 0 0 8px #FFFDF6, inset 0 0 0 9px #2A1D12, inset 0 0 0 12px #FFFDF6, inset 0 0 0 13px #2A1D12; }
+.foglio.f-menu::before{ content:"— Trattoria fuori Roma —"; position:absolute; top:24px; left:0; right:0; text-align:center; font:italic 600 1.05rem/1 var(--serif); color:#7A1420; }
+.foglio.f-notte{ --ink:#E6E1CF; --ink2:#FFF4C8; background:radial-gradient(40px 40px at 88% 12%, #FFF8E0 60%, rgba(255,248,224,.2) 75%, transparent 78%), radial-gradient(1px 1px at 20% 30%, #fff 98%, transparent), radial-gradient(1px 1px at 60% 80%, #fff 98%, transparent), linear-gradient(#1A2A48, #0E1830); box-shadow:0 26px 44px -26px rgba(0,0,0,.95), inset 0 0 0 1px rgba(230,225,207,.35); padding-top:40px; }
+.foglio.f-neroro{ --ink:#EADFC6; --ink2:#F3DDA0; background:linear-gradient(115deg, transparent 30%, rgba(255,230,160,.1) 45%, transparent 60%) -150% 0 / 250% 100% no-repeat, linear-gradient(160deg, #1A1712, #060504); box-shadow:0 26px 44px -26px rgba(0,0,0,.95), inset 0 0 0 1px #E2C27A, inset 0 0 0 6px #0A0907, inset 0 0 0 7px rgba(226,194,122,.5); animation:lamina 5s ease-in-out infinite; }
+.foglio.f-velluto{ --ink:#F6E3B4; --ink2:#FFE29A; background:radial-gradient(120% 80% at 50% 0%, #A51C2C, #5A0B16 70%, #3A060E); box-shadow:0 26px 44px -26px rgba(0,0,0,.95), inset 0 0 0 1px #E8C77A, inset 0 0 40px rgba(0,0,0,.4); }
+.foglio.f-oro{ --ink:#2A1A08; --ink2:#7A1420; background:radial-gradient(2px 2px at 12% 18%, #FFF8DE 98%, transparent), radial-gradient(1.5px 1.5px at 40% 70%, #FFF8DE 98%, transparent), radial-gradient(2px 2px at 78% 30%, #FFF8DE 98%, transparent), radial-gradient(1.5px 1.5px at 90% 80%, #FFF8DE 98%, transparent), linear-gradient(135deg, #F6DE9A, #E2B85C 45%, #F8E6B0 70%, #D9A845); box-shadow:0 26px 44px -26px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.6); }
+/* busta della premessa: il sigillo non copre la scritta */
+.bvb-lembo{ height:50%; }
+.bvb-sigillo{ top:50%; width:56px; height:56px; margin:-28px 0 0 -28px; font-size:2rem; }
+.bvb-fronte{ padding-bottom:6%; }
+.bvb-per{ font-size:2.1rem; }
 </style>
 </head>
 <body>
@@ -2009,7 +2102,8 @@ function htmlBiglietto(g) {
   const n = g.giorno, d = dataGiorno(n), i = imp();
   const media = mediaDi(g);
   const ps = paragrafi(g.testo);
-  const testo = ps.length ? `<div class="bg-testo">${ps.map((x, k) => `<p${k === 0 ? ' class="capolettera"' : ''}>${inlineTesto(conNome(x))}</p>`).join('')}</div>` : '';
+  const carta = CARTE[n] || 'base', rotF = ((n * 7) % 5 - 2) * 0.35;
+  const testo = ps.length ? `<div class="bg-testo foglio f-${carta}" style="--rot:${rotF}deg">${ps.map((x, k) => `<p${k === 0 ? ' class="capolettera"' : ''}>${inlineTesto(conNome(x))}</p>`).join('')}</div>` : '';
   let kFoto = -1;
   const ruote = [-2.4, 1.8, -1.2, 2.6, -2, 1.3];
   const polaroid = media.map((x, k) => {
@@ -2025,7 +2119,8 @@ function htmlBiglietto(g) {
   }).join('');
   const foto = polaroid ? `<div class="bg-foto ${media.length === 1 ? 'una' : ''}">${polaroid}</div>` : '';
   const messaggi = g.messaggi.filter((m) => m.testo && m.testo.trim()).map((m) => `<div class="bg-messaggio"><small>${esc(conNome(m.quando || 'un tuo messaggio'))}</small><p>${esc(conNome(m.testo.trim())).replace(/\n/g, '<br>')}</p></div>`).join('');
-  const dopo = paragrafi(g.dopo).map((x) => `<p class="bg-dopo">${inlineTesto(conNome(x))}</p>`).join('');
+  const dopoP = paragrafi(g.dopo).map((x) => `<p>${inlineTesto(conNome(x))}</p>`).join('');
+  const dopo = dopoP ? `<div class="bg-testo foglio f-${CARTE[g.giorno] || 'base'} dopo" style="--rot:${-(((g.giorno * 7) % 5) - 2) * 0.35}deg">${dopoP}</div>` : '';
   const gioco = htmlGioco(g);
   const nuovi = (g.regali || []).some((x) => x && x.titolo);
   const regali = nuovi ? (htmlRegalo(g) + htmlConto(g)).trim() : [htmlDono(g), htmlPacco(g), htmlCodice(g), htmlConto(g)].join('').trim();
@@ -2069,6 +2164,7 @@ function fermaStoria() {
   $$('video', modaleScroll).forEach((v) => v.pause());
 }
 const COLORE_TEMA = { abete: '#E8C77A', champagne: '#F3DDA0', notte: '#A9B8F2', ramato: '#F6C6A6', stellato: '#FFE3A3', cristallo: '#CFE6FF', maiolica: '#7FA6F0', 'nero-oro': '#E2C27A', candela: '#F5C78E', neve: '#CFE0F2', tartan: '#FF6B6B', caramello: '#E8BE84', kraft: '#E2C79B', bastoncino: '#FF9AA8', lana: '#B8D8B0', guscio: '#F0C4D4', rubino: '#FF7A7A', festa: '#F3DDA0', inchiostro: '#D9B36A', rosa: '#FFB3C6', lanterne: '#FFD49A', luna: '#E6E1CF', marmo: '#EAD9CC', vigilia: '#F6D998', oro: '#FFE4A0' };
+const CARTE = { 1: 'quaderno', 2: 'coriandoli', 3: 'scrapbook', 4: 'cipria', 5: 'stellata', 6: 'cristallo', 7: 'maiolica', 8: 'intestata', 9: 'lume', 10: 'postaaerea', 11: 'quadretti', 12: 'kraft', 13: 'mappa', 14: 'postit', 15: 'verbale', 16: 'pastello', 17: 'orochiaro', 18: 'regalo', 19: 'inchiostro', 20: 'rosa', 21: 'menu', 22: 'notte', 23: 'neroro', 24: 'velluto', 25: 'oro' };
 const TEMI = { 1: 'abete', 2: 'champagne', 3: 'notte', 4: 'ramato', 5: 'stellato', 6: 'cristallo', 7: 'maiolica', 8: 'nero-oro', 9: 'candela', 10: 'neve', 11: 'tartan', 12: 'caramello', 13: 'kraft', 14: 'bastoncino', 15: 'lana', 16: 'guscio', 17: 'rubino', 18: 'festa', 19: 'inchiostro', 20: 'rosa', 21: 'lanterne', 22: 'luna', 23: 'marmo', 24: 'vigilia', 25: 'oro' };
 function introBusta(n) {
   if (RIDUCI) return;
@@ -3588,22 +3684,42 @@ function mostraBenvenuto(rilettura) {
   const i = imp();
   if (!i.benvenutoTesto) return;
   const el = $('#benvenuto');
-  el.innerHTML = `<div class="bv-neve" aria-hidden="true"></div><div class="bv-scheda lettera" role="dialog" aria-modal="true" aria-labelledby="bv-titolo">
-    <div class="bv-sigillo" aria-hidden="true"><span>${esc((i.nome || 'S').charAt(0))}</span></div>
-    <span class="bv-angolo a1" aria-hidden="true"></span><span class="bv-angolo a2" aria-hidden="true"></span><span class="bv-angolo a3" aria-hidden="true"></span><span class="bv-angolo a4" aria-hidden="true"></span>
+  const ramo = (cls) => `<svg class="bv-ramo ${cls}" viewBox="0 0 160 110" aria-hidden="true"><g fill="#1F5E3A" stroke="#123A24" stroke-width="1"><path d="M10 20 Q18 10 25 14 Q28 6 36 10 Q42 4 48 11 Q55 7 60 15 Q66 14 70 20 Q66 26 60 25 Q55 33 48 29 Q42 36 36 30 Q28 34 25 26 Q18 30 10 20Z" transform="rotate(18 40 20)"/><path d="M40 40 Q48 30 55 34 Q58 26 66 30 Q72 24 78 31 Q85 27 90 35 Q96 34 100 40 Q96 46 90 45 Q85 53 78 49 Q72 56 66 50 Q58 54 55 46 Q48 50 40 40Z" transform="rotate(-8 70 40)"/><path d="M70 12 Q78 2 85 6 Q88 -2 96 2 Q102 -4 108 3 Q115 -1 120 7 Q126 6 130 12 Q126 18 120 17 Q115 25 108 21 Q102 28 96 22 Q88 26 85 18 Q78 22 70 12Z" transform="rotate(30 100 12)"/></g><g fill="#C8102E"><circle cx="62" cy="30" r="7"/><circle cx="74" cy="24" r="6.5"/><circle cx="70" cy="37" r="6"/></g><g fill="#fff" opacity=".55"><circle cx="60" cy="28" r="2"/><circle cx="72" cy="22" r="1.8"/></g></svg>`;
+  el.innerHTML = `<div class="bv-neve" aria-hidden="true"></div>
+  ${rilettura ? '' : `<button type="button" class="bv-busta" data-bv-busta aria-label="Apri la lettera">
+    <span class="bvb-retro"></span><span class="bvb-foglio"></span><span class="bvb-fronte"><span class="bvb-per"><small>per</small> ${esc(i.nome || '')}</span></span><span class="bvb-lembo"></span>
+    <span class="bvb-sigillo">${esc((i.nome || 'S').charAt(0))}</span>
+    <span class="bvb-luce" aria-hidden="true"></span>
+  </button><p class="bv-tocca">Tocca la busta</p>`}
+  <div class="bv-scheda lettera ${rilettura ? 'subito' : ''}" role="dialog" aria-modal="true" aria-labelledby="bv-titolo" ${rilettura ? '' : 'hidden'}>
+    ${ramo('sx')}${ramo('dx')}
     <p class="bv-occhiello">${rilettura ? 'La premessa' : 'Prima di cominciare'}</p>
     <h2 id="bv-titolo">${esc(conNome(i.benvenutoTitolo || 'Ciao, {nome}.'))}</h2>
     <div class="bv-orn" aria-hidden="true"><span></span>${icona('stella')}<span></span></div>
     <div class="bv-testo">${formatta(i.benvenutoTesto)}</div>
-    ${i.firma ? `<p class="bv-firma">${esc(i.firma)}</p>` : ''}
+    ${i.firma ? `<p class="bv-firma"><span>${esc(i.firma)}</span></p>` : ''}
     <button type="button" class="btn bv-apri" data-bv>${rilettura ? 'Torna al calendario' : 'Apri il calendario'}</button>
   </div>`;
+  const lettera = $('.bv-scheda', el);
+  const rivela = () => {
+    const ps = $$('.bv-testo p, .bv-firma, .bv-apri', lettera);
+    ps.forEach((p, k) => { if (k < 3) setTimeout(() => p.classList.add('visto'), 250 + k * 260); });
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((v) => v.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } }), { root: lettera, threshold: 0.15 }); ps.forEach((p) => io.observe(p)); }
+    else ps.forEach((p) => p.classList.add('visto'));
+  };
+  const busta = $('[data-bv-busta]', el);
+  if (busta) busta.addEventListener('click', () => {
+    if (busta.classList.contains('apre')) return;
+    busta.classList.add('apre'); const t = $('.bv-tocca', el); if (t) t.remove();
+    setTimeout(() => { busta.classList.add('via'); lettera.hidden = false; requestAnimationFrame(() => { lettera.classList.add('entra'); rivela(); }); }, 1250);
+    setTimeout(() => busta.remove(), 1900);
+  });
+  else requestAnimationFrame(() => { lettera.classList.add('entra'); rivela(); });
   el.hidden = false;
   abbassaMusica(true);
   document.body.classList.add('bloccato');
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('visibile')));
   const b = $('[data-bv]', el);
-  setTimeout(() => b.focus({ preventScroll: true }), 80);
   b.addEventListener('click', () => {
     abbassaMusica(false);
     avviaMusica();
